@@ -10,14 +10,19 @@ export type AuthResponse = {
 
 export class ApiError extends Error {
   status: number;
+  /** Codigo estavel do erro (ex: "email_nao_verificado"), quando a API manda um; nao depende do texto. */
+  codigo?: string;
 
-  constructor(mensagem: string, status: number) {
+  constructor(mensagem: string, status: number, codigo?: string) {
     super(mensagem);
     this.status = status;
+    this.codigo = codigo;
   }
 }
 
-function montarMensagem(data: { erro?: string; message?: string; campos?: Record<string, string> } | null) {
+function montarMensagem(
+  data: { erro?: string; message?: string; campos?: Record<string, string> } | null
+) {
   const base = data?.erro ?? data?.message ?? "Erro ao comunicar com o servidor.";
   if (data?.campos && Object.keys(data.campos).length > 0) {
     const detalhes = Object.entries(data.campos)
@@ -46,7 +51,7 @@ async function request<T>(path: string, options: RequestInit = {}, autenticado =
   const data = await response.json().catch(() => null);
 
   if (!response.ok) {
-    throw new ApiError(montarMensagem(data), response.status);
+    throw new ApiError(montarMensagem(data), response.status, data?.codigo);
   }
 
   return data as T;
