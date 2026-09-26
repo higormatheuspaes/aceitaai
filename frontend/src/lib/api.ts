@@ -29,8 +29,9 @@ function montarMensagem(data: { erro?: string; message?: string; campos?: Record
 }
 
 async function request<T>(path: string, options: RequestInit = {}, autenticado = false): Promise<T> {
+  // Com FormData o fetch define o Content-Type sozinho (com o boundary do multipart).
   const headers: Record<string, string> = {
-    "Content-Type": "application/json",
+    ...(options.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
     ...(options.headers as Record<string, string> | undefined),
   };
 
@@ -88,4 +89,12 @@ export function apiPostAuth<T>(path: string, body: unknown, headers?: Record<str
 
 export function apiPutAuth<T>(path: string, body: unknown): Promise<T> {
   return request<T>(path, { method: "PUT", body: JSON.stringify(body) }, true);
+}
+
+export function apiPutFormAuth<T>(path: string, formData: FormData): Promise<T> {
+  return request<T>(path, { method: "PUT", body: formData }, true);
+}
+
+export function apiDeleteAuth<T>(path: string): Promise<T> {
+  return request<T>(path, { method: "DELETE" }, true);
 }

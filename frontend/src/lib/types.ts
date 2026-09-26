@@ -52,6 +52,7 @@ export type DecisaoPublica = {
 
 export type OrcamentoPublico = {
   nomeNegocio: string;
+  logoUrl: string | null;
   localNegocio: string | null;
   clienteNome: string;
   itens: {
@@ -96,6 +97,25 @@ export type DashboardResumo = {
   enviadosNoMes: number;
   aceitosNoMes: number;
   taxaAceite: number | null;
+};
+
+export type Perfil = {
+  nomeDono: string;
+  nomeNegocio: string;
+  documento: string;
+  whatsapp: string;
+  email: string;
+  cep: string | null;
+  logradouro: string | null;
+  numero: string | null;
+  complemento: string | null;
+  bairro: string | null;
+  cidade: string | null;
+  estado: string | null;
+  logoUrl: string | null;
+  mensagemWhatsapp: string;
+  mensagemPadrao: string;
+  logoDisponivel: boolean;
 };
 
 export type ClienteOpcao = {
