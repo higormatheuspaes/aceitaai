@@ -17,10 +17,16 @@ public class ComprovanteService {
 
     private final OrcamentoRepository orcamentoRepository;
     private final AceiteRepository aceiteRepository;
+    private final ArmazenamentoLogo armazenamentoLogo;
 
-    public ComprovanteService(OrcamentoRepository orcamentoRepository, AceiteRepository aceiteRepository) {
+    public ComprovanteService(
+            OrcamentoRepository orcamentoRepository,
+            AceiteRepository aceiteRepository,
+            ArmazenamentoLogo armazenamentoLogo
+    ) {
         this.orcamentoRepository = orcamentoRepository;
         this.aceiteRepository = aceiteRepository;
+        this.armazenamentoLogo = armazenamentoLogo;
     }
 
     @Transactional(readOnly = true)
@@ -43,6 +49,7 @@ public class ComprovanteService {
                 .orElseThrow(() -> new ConflitoException("Este orçamento não foi aceito, por isso não há comprovante"));
 
         String codigo = HashDocumento.codigoDoComprovante(aceite.getHashDocumentoSha256());
-        return new ComprovanteArquivo(ComprovantePdf.gerar(orcamento, aceite), "comprovante-" + codigo + ".pdf");
+        byte[] logo = armazenamentoLogo.baixar(orcamento.getAutonomo().getLogoUrl());
+        return new ComprovanteArquivo(ComprovantePdf.gerar(orcamento, aceite, logo), "comprovante-" + codigo + ".pdf");
     }
 }

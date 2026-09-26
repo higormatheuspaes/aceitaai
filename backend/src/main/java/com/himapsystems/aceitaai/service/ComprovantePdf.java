@@ -11,6 +11,7 @@ import org.openpdf.text.Document;
 import org.openpdf.text.Element;
 import org.openpdf.text.Font;
 import org.openpdf.text.FontFactory;
+import org.openpdf.text.Image;
 import org.openpdf.text.PageSize;
 import org.openpdf.text.Paragraph;
 import org.openpdf.text.Phrase;
@@ -43,11 +44,17 @@ public final class ComprovantePdf {
     private static final Color VERDE = new Color(0x1D, 0x9A, 0x5C);
     private static final Color VERDE_CLARO = new Color(0xE6, 0xF5, 0xEC);
     private static final Color FUNDO = new Color(0xF6, 0xF7, 0xF9);
+    private static final float LADO_DA_LOGO = 46f;
 
     private ComprovantePdf() {
     }
 
     public static byte[] gerar(Orcamento orcamento, Aceite aceite) {
+        return gerar(orcamento, aceite, null);
+    }
+
+    /** logo e opcional (PNG/JPEG); se nao der para ler, o comprovante sai sem ela. */
+    public static byte[] gerar(Orcamento orcamento, Aceite aceite, byte[] logo) {
         String codigo = HashDocumento.codigoDoComprovante(aceite.getHashDocumentoSha256());
         Autonomo autonomo = orcamento.getAutonomo();
 
@@ -61,7 +68,7 @@ public final class ComprovantePdf {
             documento.addCreator("Aceita.ai - Himap Systems");
             documento.open();
 
-            documento.add(cabecalho(autonomo, codigo));
+            documento.add(cabecalho(autonomo, codigo, logo));
             documento.add(espaco(14));
             documento.add(selo(aceite));
             documento.add(espaco(16));
@@ -93,8 +100,18 @@ public final class ComprovantePdf {
         return saida.toByteArray();
     }
 
-    private static PdfPTable cabecalho(Autonomo autonomo, String codigo) {
-        PdfPTable tabela = tabela(new float[]{3f, 2f});
+    private static PdfPTable cabecalho(Autonomo autonomo, String codigo, byte[] logo) {
+        Image imagem = lerLogo(logo);
+        PdfPTable tabela = imagem == null ? tabela(new float[]{3f, 2f}) : tabela(new float[]{0.9f, 3f, 2f});
+
+        if (imagem != null) {
+            imagem.scaleToFit(LADO_DA_LOGO, LADO_DA_LOGO);
+            PdfPCell celulaLogo = new PdfPCell(imagem, false);
+            // Fundo branco: logos escuras (comuns) sumiriam sobre o azul do cabecalho.
+            estilizar(celulaLogo, Color.WHITE, 6, Element.ALIGN_CENTER);
+            celulaLogo.setVerticalAlignment(Element.ALIGN_MIDDLE);
+            tabela.addCell(celulaLogo);
+        }
 
         Phrase negocio = new Phrase();
         negocio.add(new Chunk(autonomo.getNomeNegocio(), fonte(16, Font.BOLD, Color.WHITE)));
@@ -114,6 +131,17 @@ public final class ComprovantePdf {
         tabela.addCell(direita);
 
         return tabela;
+    }
+
+    private static Image lerLogo(byte[] logo) {
+        if (logo == null || logo.length == 0) {
+            return null;
+        }
+        try {
+            return Image.getInstance(logo);
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     private static PdfPTable selo(Aceite aceite) {

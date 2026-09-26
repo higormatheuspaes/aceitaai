@@ -11,6 +11,11 @@ import org.junit.jupiter.api.Test;
 import org.openpdf.text.pdf.PdfReader;
 import org.openpdf.text.pdf.parser.PdfTextExtractor;
 
+import javax.imageio.ImageIO;
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
 import java.math.BigDecimal;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
@@ -102,6 +107,30 @@ class ComprovantePdfTest {
         assertFalse(texto.contains("191.34.12.200"));
         assertFalse(texto.contains("52998224725"));
         assertFalse(texto.contains("529.982.247-25"));
+    }
+
+    @Test
+    void incluiALogoNoCabecalho() throws Exception {
+        BufferedImage imagem = new BufferedImage(120, 120, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g = imagem.createGraphics();
+        g.setColor(Color.RED);
+        g.fillOval(0, 0, 120, 120);
+        g.dispose();
+        ByteArrayOutputStream png = new ByteArrayOutputStream();
+        ImageIO.write(imagem, "png", png);
+
+        byte[] semLogo = ComprovantePdf.gerar(orcamento(), aceite(null));
+        byte[] comLogo = ComprovantePdf.gerar(orcamento(), aceite(null), png.toByteArray());
+
+        assertTrue(comLogo.length > semLogo.length);
+        assertTrue(textoDoPdf(comLogo).contains("Clínica Bem Estar"));
+    }
+
+    @Test
+    void logoIlegivelNaoImpedeOComprovante() throws Exception {
+        byte[] pdf = ComprovantePdf.gerar(orcamento(), aceite(null), new byte[]{1, 2, 3, 4});
+
+        assertTrue(textoDoPdf(pdf).contains("AC-AB12CD34"));
     }
 
     @Test

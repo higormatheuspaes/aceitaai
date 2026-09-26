@@ -46,6 +46,7 @@ public class AceiteService {
 
         return new OrcamentoPublicoResponse(
                 autonomo.getNomeNegocio(),
+                autonomo.getLogoUrl(),
                 localDoNegocio(autonomo),
                 orcamento.getCliente().getNome(),
                 orcamento.getItens().stream()

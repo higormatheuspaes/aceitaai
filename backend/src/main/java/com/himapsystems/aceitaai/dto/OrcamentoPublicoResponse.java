@@ -8,6 +8,7 @@ import java.util.List;
 
 public record OrcamentoPublicoResponse(
         String nomeNegocio,
+        String logoUrl,
         String localNegocio,
         String clienteNome,
         List<ItemPublicoResponse> itens,
