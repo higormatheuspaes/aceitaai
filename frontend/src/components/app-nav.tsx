@@ -23,6 +23,12 @@ const ITENS = [
     rotulo: "Clientes",
     ativo: (p: string) => p.startsWith("/clientes"),
   },
+  {
+    href: "/perfil",
+    icone: "👤",
+    rotulo: "Meu perfil",
+    ativo: (p: string) => p.startsWith("/perfil"),
+  },
 ];
 
 export function AppNav() {
