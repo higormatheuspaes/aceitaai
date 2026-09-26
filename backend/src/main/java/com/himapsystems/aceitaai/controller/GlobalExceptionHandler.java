@@ -3,6 +3,7 @@ package com.himapsystems.aceitaai.controller;
 import com.himapsystems.aceitaai.exception.AcessoNegadoException;
 import com.himapsystems.aceitaai.exception.ConflitoException;
 import com.himapsystems.aceitaai.exception.RecursoNaoEncontradoException;
+import com.himapsystems.aceitaai.exception.ServicoIndisponivelException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -15,6 +16,8 @@ import org.springframework.web.HttpMediaTypeNotSupportedException;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
 import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
+import org.springframework.web.multipart.support.MissingServletRequestPartException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
 
 import java.util.LinkedHashMap;
@@ -43,6 +46,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflitoException.class)
     public ResponseEntity<Map<String, String>> handleConflito(ConflitoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(ServicoIndisponivelException.class)
+    public ResponseEntity<Map<String, String>> handleServicoIndisponivel(ServicoIndisponivelException ex) {
+        if (ex.getCause() != null) {
+            log.warn("Servico externo indisponivel: {}", ex.getMessage(), ex.getCause());
+        }
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<Map<String, String>> handleArquivoGrande(MaxUploadSizeExceededException ex) {
+        return ResponseEntity.status(HttpStatus.CONTENT_TOO_LARGE).body(Map.of("erro", "A imagem deve ter no máximo 1 MB"));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
@@ -77,7 +93,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.UNSUPPORTED_MEDIA_TYPE).body(Map.of("erro", "Tipo de conteudo nao suportado"));
     }
 
-    @ExceptionHandler({HttpMessageNotReadableException.class, MissingServletRequestParameterException.class})
+    @ExceptionHandler({
+            HttpMessageNotReadableException.class,
+            MissingServletRequestParameterException.class,
+            MissingServletRequestPartException.class
+    })
     public ResponseEntity<Map<String, String>> handleRequisicaoMalformada(Exception ex) {
         return ResponseEntity.badRequest().body(Map.of("erro", "Requisicao invalida"));
     }
