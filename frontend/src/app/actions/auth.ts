@@ -16,6 +16,12 @@ export async function cadastrar(
     documento: formData.get("documento"),
     whatsapp: formData.get("whatsapp"),
     cep: formData.get("cep"),
+    logradouro: formData.get("logradouro"),
+    numero: formData.get("numero"),
+    complemento: formData.get("complemento"),
+    bairro: formData.get("bairro"),
+    cidade: formData.get("cidade"),
+    estado: formData.get("estado"),
     email: formData.get("email"),
     senha: formData.get("senha"),
   };
