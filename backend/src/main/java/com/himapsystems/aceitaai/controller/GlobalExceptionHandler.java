@@ -2,7 +2,9 @@ package com.himapsystems.aceitaai.controller;
 
 import com.himapsystems.aceitaai.exception.AcessoNegadoException;
 import com.himapsystems.aceitaai.exception.ConflitoException;
+import com.himapsystems.aceitaai.exception.EmailNaoVerificadoException;
 import com.himapsystems.aceitaai.exception.RecursoNaoEncontradoException;
+import com.himapsystems.aceitaai.exception.TokenInvalidoException;
 import com.himapsystems.aceitaai.exception.ServicoIndisponivelException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -46,6 +48,20 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ConflitoException.class)
     public ResponseEntity<Map<String, String>> handleConflito(ConflitoException ex) {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("erro", ex.getMessage()));
+    }
+
+    @ExceptionHandler(EmailNaoVerificadoException.class)
+    public ResponseEntity<Map<String, Object>> handleEmailNaoVerificado(EmailNaoVerificadoException ex) {
+        Map<String, Object> corpo = new LinkedHashMap<>();
+        corpo.put("erro", ex.getMessage());
+        // Codigo estavel para o frontend decidir quando mostrar o botao de reenviar, sem depender do texto.
+        corpo.put("codigo", "email_nao_verificado");
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(corpo);
+    }
+
+    @ExceptionHandler(TokenInvalidoException.class)
+    public ResponseEntity<Map<String, String>> handleTokenInvalido(TokenInvalidoException ex) {
+        return ResponseEntity.badRequest().body(Map.of("erro", ex.getMessage()));
     }
 
     @ExceptionHandler(ServicoIndisponivelException.class)
