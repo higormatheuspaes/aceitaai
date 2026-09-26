@@ -60,6 +60,9 @@ public class Autonomo {
 
     private String logoUrl;
 
+    @Column(columnDefinition = "TEXT")
+    private String mensagemWhatsapp;
+
     @Builder.Default
     @Column(nullable = false)
     private boolean emailVerificado = false;
