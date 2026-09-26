@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ApiError, apiGetAuth } from "@/lib/api";
 import { formatarData, formatarDataHora, formatarMoeda } from "@/lib/formato";
-import { obterSessao } from "@/lib/session";
-import type { Orcamento } from "@/lib/types";
+import { montarMensagem } from "@/lib/mensagem";
+import type { Orcamento, Perfil } from "@/lib/types";
 import { CopiarLink } from "@/components/copiar-link";
 import { StatusPill } from "@/components/status-pill";
 
@@ -33,10 +33,14 @@ export default async function OrcamentoPage({ params }: { params: Promise<{ id: 
   const versaoAnterior = orcamento.versaoAtualId !== orcamento.id;
   const podeRevisar = !versaoAnterior && orcamento.status === "AJUSTE";
 
-  const sessao = await obterSessao();
+  const perfil = await apiGetAuth<Perfil>("/perfil");
   const baseUrl = process.env.APP_URL ?? "http://localhost:3000";
   const link = `${baseUrl}/o/${orcamento.linkSlug}`;
-  const mensagem = `Olá, ${orcamento.clienteNome}! Segue o orçamento de ${sessao?.nomeNegocio ?? "nosso atendimento"}: ${link}`;
+  const mensagem = montarMensagem(perfil.mensagemWhatsapp, {
+    cliente: orcamento.clienteNome,
+    negocio: perfil.nomeNegocio,
+    link,
+  });
 
   return (
     <>

@@ -8,6 +8,10 @@ const origensDeDesenvolvimento = (process.env.DEV_ALLOWED_ORIGINS ?? "")
 
 const nextConfig: NextConfig = {
   allowedDevOrigins: origensDeDesenvolvimento,
+  experimental: {
+    // A logo pode ter ate 1 MB (o backend valida); o padrao do Next, 1 MB no total, rejeitaria arquivos perto do limite.
+    serverActions: { bodySizeLimit: "2mb" },
+  },
 };
 
 export default nextConfig;

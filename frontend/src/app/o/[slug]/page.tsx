@@ -98,6 +98,10 @@ export default async function PaginaPublicaOrcamento({ params }: { params: Promi
         </div>
 
         <div className="public-card">
+          {orcamento.logoUrl && (
+            // eslint-disable-next-line @next/next/no-img-element -- imagem externa (Supabase) ja reduzida a 400 px
+            <img className="biz-logo" src={orcamento.logoUrl} alt={`Logo de ${orcamento.nomeNegocio}`} />
+          )}
           <div className="biz-name">
             {orcamento.nomeNegocio}
             {orcamento.localNegocio ? ` · ${orcamento.localNegocio}` : ""}
