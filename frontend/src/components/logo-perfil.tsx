@@ -10,10 +10,12 @@ export function LogoPerfil({
   logoUrl,
   nomeNegocio,
   disponivel,
+  demo,
 }: {
   logoUrl: string | null;
   nomeNegocio: string;
   disponivel: boolean;
+  demo: boolean;
 }) {
   const [arquivo, setArquivo] = useState<File | null>(null);
   const [previa, setPrevia] = useState<string | null>(null);
@@ -79,6 +81,21 @@ export function LogoPerfil({
 
   const exibida = previa ?? logoUrl;
 
+  if (demo) {
+    return (
+      <div className="card">
+        <h3>Logo</h3>
+        <p className="texto-apoio">
+          Em uma conta normal, você envia sua logo aqui e ela aparece no orçamento e no comprovante em PDF. Na
+          demonstração, o envio fica desligado.
+        </p>
+        <div className="logo-atual">
+          <div className="logo-vazia">{iniciais(nomeNegocio) || "?"}</div>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="card">
       <h3>Logo</h3>
@@ -98,7 +115,7 @@ export function LogoPerfil({
 
       {!disponivel && (
         <div className="hint-linha" style={{ marginTop: 0, marginBottom: 10 }}>
-          O envio de logo ainda não está configurado neste ambiente.
+          O envio de logo está indisponível no momento.
         </div>
       )}
       {erro && <div className="form-error">{erro}</div>}

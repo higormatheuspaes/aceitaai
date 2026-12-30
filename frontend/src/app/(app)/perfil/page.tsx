@@ -11,7 +11,7 @@ export default async function PerfilPage() {
     <FormularioPerfil
       perfil={perfil}
       linkExemplo={`${baseUrl}/o/exemplo-do-link`}
-      logo={<LogoPerfil logoUrl={perfil.logoUrl} nomeNegocio={perfil.nomeNegocio} disponivel={perfil.logoDisponivel} />}
+      logo={<LogoPerfil logoUrl={perfil.logoUrl} nomeNegocio={perfil.nomeNegocio} disponivel={perfil.logoDisponivel} demo={perfil.email.endsWith("@demo.aceita.ai")} />}
     />
   );
 }
