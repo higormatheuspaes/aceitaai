@@ -86,6 +86,7 @@ public class DemoService {
                 .email(ContaDemo.novoEmail())
                 .senhaHash(passwordEncoder.encode(UUID.randomUUID().toString()))
                 .emailVerificado(true)
+                .logoUrl(ContaDemo.LOGO)
                 .build());
         criarExemplos(autonomo);
 

@@ -1,6 +1,7 @@
 package com.himapsystems.aceitaai.service;
 
 import com.himapsystems.aceitaai.exception.ServicoIndisponivelException;
+import com.himapsystems.aceitaai.util.ContaDemo;
 import com.sun.net.httpserver.HttpServer;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -150,5 +151,13 @@ class ArmazenamentoLogoTest {
         ArmazenamentoLogo armazenamento = new ArmazenamentoLogo(url(), "k", "logos");
 
         assertNull(armazenamento.baixar(url() + "/storage/v1/object/public/logos/logos/5/abc.png"));
+    }
+
+    @Test
+    void logoDaDemonstracaoVemDoProprioProjeto() {
+        ArmazenamentoLogo armazenamento = new ArmazenamentoLogo("", "", "logos");
+
+        assertTrue(armazenamento.baixar(ContaDemo.LOGO).length > 500);
+        assertTrue(chamadas.isEmpty());
     }
 }

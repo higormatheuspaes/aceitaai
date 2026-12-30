@@ -1,6 +1,7 @@
 package com.himapsystems.aceitaai.service;
 
 import com.himapsystems.aceitaai.exception.ServicoIndisponivelException;
+import com.himapsystems.aceitaai.util.ContaDemo;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
@@ -10,6 +11,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.time.Duration;
@@ -104,6 +107,9 @@ public class ArmazenamentoLogo {
 
     /** Baixa a logo para embutir no PDF. Devolve null se nao der: o comprovante sai sem logo em vez de falhar. */
     public byte[] baixar(String urlPublica) {
+        if (ContaDemo.LOGO.equals(urlPublica)) {
+            return lerLogoDaDemo();
+        }
         if (!ehNossa(urlPublica)) {
             return null;
         }
@@ -123,6 +129,14 @@ public class ArmazenamentoLogo {
             return bytes;
         } catch (RestClientException e) {
             log.warn("Nao foi possivel baixar a logo para o PDF: {}", e.getMessage());
+            return null;
+        }
+    }
+
+    private byte[] lerLogoDaDemo() {
+        try (InputStream arquivo = ArmazenamentoLogo.class.getResourceAsStream(ContaDemo.LOGO)) {
+            return arquivo == null ? null : arquivo.readAllBytes();
+        } catch (IOException e) {
             return null;
         }
     }

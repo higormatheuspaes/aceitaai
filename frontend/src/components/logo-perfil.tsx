@@ -86,11 +86,16 @@ export function LogoPerfil({
       <div className="card">
         <h3>Logo</h3>
         <p className="texto-apoio">
-          Em uma conta normal, você envia sua logo aqui e ela aparece no orçamento e no comprovante em PDF. Na
-          demonstração, o envio fica desligado.
+          Aparece na página do orçamento que o cliente abre e no comprovante em PDF. Esta é uma logo de exemplo: na
+          demonstração, o envio de imagens fica desligado por segurança.
         </p>
         <div className="logo-atual">
-          <div className="logo-vazia">{iniciais(nomeNegocio) || "?"}</div>
+          {logoUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element -- imagem pequena, ja no tamanho certo
+            <img src={logoUrl} alt={`Logo de ${nomeNegocio}`} />
+          ) : (
+            <div className="logo-vazia">{iniciais(nomeNegocio) || "?"}</div>
+          )}
         </div>
       </div>
     );

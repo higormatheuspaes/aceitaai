@@ -7,6 +7,9 @@ public final class ContaDemo {
 
     public static final String DOMINIO = "@demo.aceita.ai";
 
+    /** Logo de exemplo. O site serve de frontend/public e o PDF usa a copia em src/main/resources. */
+    public static final String LOGO = "/logo-demo.png";
+
     private ContaDemo() {
     }
 
