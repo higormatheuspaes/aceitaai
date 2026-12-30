@@ -4,6 +4,10 @@ Orçamentos para profissionais autônomos, com aceite registrado por link.
 
 O autônomo monta o orçamento e envia um link. O cliente abre sem criar conta e pode aceitar, recusar ou pedir ajuste. No aceite, o sistema gera um comprovante em PDF.
 
+**[Testar a demonstração](https://aceitaai-lac.vercel.app/login)**: clique em "Testar sem cadastro". O servidor gratuito dorme sem uso e pode levar uns 2 minutos para acordar.
+
+![Painel de orçamentos e a página que o cliente recebe](docs/capa.jpg)
+
 ## O que faz
 
 - Cadastro do autônomo, com logo e mensagem de WhatsApp personalizada
