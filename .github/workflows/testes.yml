@@ -42,6 +42,8 @@ jobs:
       - name: Gera uma chave descartável para os testes
         run: echo "JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n')" >> "$GITHUB_ENV"
       - run: mvn -B test
+      - name: Confere se a imagem de produção é gerada
+        run: docker build -t aceitaai-api .
 
   frontend:
     runs-on: ubuntu-latest

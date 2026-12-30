@@ -4,12 +4,16 @@ COPY pom.xml .
 RUN mvn -B -q dependency:go-offline
 COPY src ./src
 RUN mvn -B -q package -DskipTests
+# Fora do jar unico as classes carregam mais rapido, o que pesa na CPU fraca do plano gratuito
+RUN java -Djarmode=tools -jar target/aceitaai-*.jar extract --destination extraido \
+    && mv extraido/aceitaai-*.jar extraido/app.jar
 
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 RUN useradd --system app
+COPY --from=build /app/extraido ./
 USER app
-COPY --from=build /app/target/*.jar app.jar
-ENV SPRING_PROFILES_ACTIVE=prod JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC"
+# TieredStopAtLevel=1 troca velocidade maxima por uma subida mais rapida
+ENV SPRING_PROFILES_ACTIVE=prod JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 EXPOSE 8080
 CMD ["java", "-jar", "app.jar"]

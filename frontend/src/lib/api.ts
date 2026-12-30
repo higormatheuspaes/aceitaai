@@ -57,6 +57,19 @@ async function request<T>(path: string, options: RequestInit = {}, autenticado =
   return data as T;
 }
 
+/** Na hospedagem gratuita o backend dorme sem uso. So a tentativa ja faz ele comecar a acordar. */
+export async function servidorAcordado(): Promise<boolean> {
+  try {
+    const resposta = await fetch(`${API_URL}/publico/saude`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(10_000),
+    });
+    return resposta.ok;
+  } catch {
+    return false;
+  }
+}
+
 /** Busca um arquivo (ex: PDF) sem interpretar o corpo como JSON; erros da API viram ApiError. */
 export async function apiBaixar(path: string, autenticado = false): Promise<Response> {
   const headers: Record<string, string> = {};

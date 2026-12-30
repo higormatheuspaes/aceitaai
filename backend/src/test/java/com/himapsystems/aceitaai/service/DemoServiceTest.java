@@ -1,5 +1,6 @@
 package com.himapsystems.aceitaai.service;
 
+import com.himapsystems.aceitaai.controller.SaudeController;
 import com.himapsystems.aceitaai.domain.StatusOrcamento;
 import com.himapsystems.aceitaai.domain.TipoDecisao;
 import com.himapsystems.aceitaai.dto.AuthResponse;
@@ -36,6 +37,8 @@ class DemoServiceTest {
     private AutonomoRepository autonomoRepository;
     @Autowired
     private JdbcTemplate jdbc;
+    @Autowired
+    private SaudeController saudeController;
 
     @Test
     void visitanteEntraAceitaEBaixaOComprovante() {
@@ -57,6 +60,11 @@ class DemoServiceTest {
         assertEquals(StatusOrcamento.ACEITO,
                 orcamentoService.buscar(conta.autonomoId(), pendente.id()).status());
         assertTrue(comprovanteService.doCliente(pendente.linkSlug()).conteudo().length > 1000);
+    }
+
+    @Test
+    void saudeConsultaOBanco() {
+        assertEquals("ok", saudeController.verificar().get("status"));
     }
 
     @Test
