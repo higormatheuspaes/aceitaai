@@ -1825,6 +1825,21 @@ tbody tr:hover {
     color: #fff;
   }
 
+  .entrar-demo {
+    border-top-color: rgba(255, 255, 255, 0.14);
+  }
+
+  .entrar-demo p {
+    color: #aeb8cc;
+  }
+
+  .entrar-demo .btn-outline {
+    background: transparent;
+    border-color: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    color: #fff;
+  }
+
   .builder-grid {
     flex-direction: column;
     align-items: stretch;

@@ -13,7 +13,8 @@ WORKDIR /app
 RUN useradd --system app
 COPY --from=build /app/extraido ./
 USER app
+# user.timezone: sem isso o servidor grava aceites e datas em UTC, 3 horas adiantado
 # TieredStopAtLevel=1 troca velocidade maxima por uma subida mais rapida
-ENV SPRING_PROFILES_ACTIVE=prod JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
+ENV SPRING_PROFILES_ACTIVE=prod JAVA_TOOL_OPTIONS="-Duser.timezone=America/Sao_Paulo -XX:MaxRAMPercentage=70 -XX:+UseSerialGC -XX:TieredStopAtLevel=1"
 EXPOSE 8080
 CMD ["java", "-jar", "app.jar"]
