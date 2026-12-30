@@ -7,6 +7,7 @@ import com.himapsystems.aceitaai.dto.PerfilResponse;
 import com.himapsystems.aceitaai.exception.RecursoNaoEncontradoException;
 import com.himapsystems.aceitaai.repository.AutonomoRepository;
 import com.himapsystems.aceitaai.security.JwtService;
+import com.himapsystems.aceitaai.util.ContaDemo;
 import com.himapsystems.aceitaai.util.MensagemWhatsapp;
 import com.himapsystems.aceitaai.util.ProcessadorLogo;
 import org.springframework.stereotype.Service;
@@ -63,8 +64,11 @@ public class PerfilService {
 
     // O envio ao armazenamento (HTTP) acontece fora de transacao para nao segurar conexao do banco esperando a rede.
     public PerfilResponse trocarLogo(Long autonomoId, byte[] arquivo) {
-        byte[] png = ProcessadorLogo.processar(arquivo);
         Autonomo autonomo = carregar(autonomoId);
+        if (ContaDemo.ehDemo(autonomo.getEmail())) {
+            throw new IllegalArgumentException("O envio de logo fica desligado na demonstração");
+        }
+        byte[] png = ProcessadorLogo.processar(arquivo);
 
         String anterior = autonomo.getLogoUrl();
         autonomo.setLogoUrl(armazenamentoLogo.enviar(autonomoId, png));

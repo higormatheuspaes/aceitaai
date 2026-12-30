@@ -12,6 +12,9 @@ const manrope = Manrope({
   subsets: ["latin"],
 });
 
+// Na hospedagem gratuita o backend dorme sem uso e demora a acordar no primeiro acesso.
+export const maxDuration = 60;
+
 export const metadata: Metadata = {
   title: "Aceita.ai",
   description: "Orçamento profissional, aceite registrado, sem complicação.",

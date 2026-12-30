@@ -59,6 +59,20 @@ export async function login(
   redirect("/dashboard");
 }
 
+/** Cria uma conta temporaria com exemplos prontos; o backend apaga depois de 24 horas. */
+export async function entrarNaDemonstracao(): Promise<AuthFormState> {
+  let token: string;
+  try {
+    const data = await apiPost<AuthResponse>("/auth/demo", {});
+    token = data.token;
+  } catch (error) {
+    return { erro: error instanceof Error ? error.message : "Não foi possível abrir a demonstração agora." };
+  }
+
+  await salvarSessao(token);
+  redirect("/dashboard");
+}
+
 export async function sair() {
   await encerrarSessao();
   redirect("/login");

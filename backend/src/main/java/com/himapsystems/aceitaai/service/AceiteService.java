@@ -15,6 +15,7 @@ import com.himapsystems.aceitaai.exception.RecursoNaoEncontradoException;
 import com.himapsystems.aceitaai.repository.AceiteRepository;
 import com.himapsystems.aceitaai.repository.OrcamentoRepository;
 import com.himapsystems.aceitaai.security.OrigemRequisicao.Origem;
+import com.himapsystems.aceitaai.util.ContaDemo;
 import com.himapsystems.aceitaai.util.Cpf;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -113,8 +114,11 @@ public class AceiteService {
         return toPublica(aceite);
     }
 
+    // Na demonstracao a mesma pessoa faz os dois papeis, entao o dono tambem pode responder.
     private boolean ehODono(Orcamento orcamento, Long visitanteId) {
-        return visitanteId != null && visitanteId.equals(orcamento.getAutonomo().getId());
+        return visitanteId != null
+                && visitanteId.equals(orcamento.getAutonomo().getId())
+                && !ContaDemo.ehDemo(orcamento.getAutonomo().getEmail());
     }
 
     private StatusOrcamento statusDaDecisao(TipoDecisao tipo) {

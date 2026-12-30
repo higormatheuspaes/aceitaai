@@ -6,6 +6,7 @@ import com.himapsystems.aceitaai.dto.CadastroRequest;
 import com.himapsystems.aceitaai.dto.LoginRequest;
 import com.himapsystems.aceitaai.repository.AutonomoRepository;
 import com.himapsystems.aceitaai.security.JwtService;
+import com.himapsystems.aceitaai.util.ContaDemo;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -23,6 +24,9 @@ public class AuthService {
     }
 
     public AuthResponse cadastrar(CadastroRequest request) {
+        if (ContaDemo.ehDemo(request.email())) {
+            throw new IllegalArgumentException("Use outro e-mail");
+        }
         if (autonomoRepository.existsByEmail(request.email())) {
             throw new IllegalArgumentException("Ja existe uma conta com esse e-mail");
         }
